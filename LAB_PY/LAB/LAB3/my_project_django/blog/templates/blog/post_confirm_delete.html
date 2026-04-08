@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Удалить пост</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f5f5f5; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #e74c3c; }
+        .btn { padding: 10px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; color: white; margin: 5px; }
+        .btn-danger { background: #e74c3c; }
+        .btn-secondary { background: #95a5a6; text-decoration: none; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🗑️ Удалить пост?</h1>
+        <p>Вы уверены, что хотите удалить «{{ post.title }}»?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'post_detail' post.slug %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>

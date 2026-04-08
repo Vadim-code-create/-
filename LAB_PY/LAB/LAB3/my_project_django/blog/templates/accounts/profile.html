@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f5f5f5; }
+        .profile-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h1 { color: #2c3e50; }
+        .post-item { padding: 15px; border-bottom: 1px solid #eee; }
+        .post-item:last-child { border-bottom: none; }
+        .post-item h3 a { color: #3498db; text-decoration: none; }
+        .back-link { display: inline-block; margin-top: 15px; color: #3498db; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <h1>👤 {{ user.username }}</h1>
+        <p>Email: {{ user.email|default:"не указан" }}</p>
+        <p>Дата регистрации: {{ user.date_joined|date:"d.m.Y" }}</p>
+    </div>
+    <div class="profile-card">
+        <h2>📝 Мои посты</h2>
+        {% for post in user_posts %}
+        <div class="post-item">
+            <h3><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h3>
+            <small>{{ post.created_at|date:"d.m.Y H:i" }} | {{ post.get_status_display }}</small>
+        </div>
+        {% empty %}
+        <p style="color:#7f8c8d;">У вас пока нет постов.</p>
+        {% endfor %}
+    </div>
+    <a href="{% url 'post_list' %}" class="back-link">← На главную</a>
+</body>
+</html>

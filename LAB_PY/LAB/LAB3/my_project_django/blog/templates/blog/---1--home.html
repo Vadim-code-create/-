@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Мой блог</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .post {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .post h2 {
+            margin-top: 0;
+        }
+        .post h2 a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .post h2 a:hover {
+            text-decoration: underline;
+        }
+        .date {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            color: #3498db;
+            text-decoration: none;
+        }
+        .read-more:hover {
+            text-decoration: underline;
+        }
+        .admin-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .admin-link a {
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <h1>📝 Мой блог</h1>
+        <div style="text-align: right; margin-bottom: 20px;">
+        {% if user.is_authenticated %}
+            <span style="color: #2c3e50;">Привет, {{ user.username }}!</span>
+            <a href="{% url 'logout' %}" style="margin-left: 15px; color: #e74c3c; text-decoration: none;">Выйти</a>
+        {% else %}
+            <a href="{% url 'login' %}" style="color: #3498db; text-decoration: none;">Войти</a>
+            <a href="{% url 'register' %}" style="margin-left: 15px; color: #27ae60; text-decoration: none;">Регистрация</a>
+        {% endif %}
+    </div>
+	
+    {% if posts %}
+        {% for post in posts %}
+            <div class="post">
+                <h2><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
+                <div class="date">{{ post.created_at|date:"d.m.Y H:i" }}</div>
+                <p>{{ post.content|truncatewords:30|linebreaks }}</p>
+                <a href="{% url 'post_detail' post.id %}" class="read-more">Читать далее →</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Пока нет постов. Зайдите в админку и создайте первый пост!</p>
+    {% endif %}
+    
+    <div class="admin-link">
+        <a href="/admin/">🔐 Админка</a>
+    </div>
+</body>
+</html>

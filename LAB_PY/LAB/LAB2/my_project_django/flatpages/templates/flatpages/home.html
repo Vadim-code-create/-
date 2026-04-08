@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Привет, Мир!</title>
+    <style>
+        /* ========== ВСЕ СТИЛИ В ОДНОМ МЕСТЕ ========== */
+        
+        /* Основные стили */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        
+        h3, h4 {
+            color: #555;
+        }
+        
+        /* Стили для списков */
+        ul, ol {
+            background-color: white;
+            padding: 20px 40px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        /* Стили для таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        /* Чередование цветов строк */
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        /* Эффект при наведении на строку */
+        tbody tr:hover {
+            background-color: #e3f2fd;
+            transition: background-color 0.3s ease;
+        }
+        
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+            
+            ul, ol {
+                padding: 15px 25px;
+            }
+        }
+        
+        /* Стиль для контента из базы данных */
+        .content-from-db {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .content-from-db h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Привет, Мир!</h1>
+    <h2>Это учебный сайт, с его помощью будут изучены технологии python/django, html/css.</h2>
+    <h3>Как видите, здесь используются заголовки различных уровней.</h3>
+
+    <h4>Маркированный список:</h4>
+    <ul>
+        <li>Элемент 1;</li>
+        <li>элемент 2;</li>
+        <li>элемент 3;</li>
+        <li>последний элемент.</li>
+    </ul>
+
+    <h4>Нумерованный список:</h4>
+    <ol>
+        <li>Элемент 1;</li>
+        <li>элемент 2;</li>
+        <li>элемент 3;</li>
+        <li>последний элемент.</li>
+    </ol>
+
+    <p>И даже таблица:</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Столбик 1</th>
+                <th>Столбик 2</th>
+                <th>Столбик 3</th>
+                <th>Столбик 4</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Строка 1 Столбец 1</td>
+                <td>Строка 1 Столбец 2</td>
+                <td>Строка 1 Столбец 3</td>
+                <td>Строка 1 Столбец 4</td>
+            </tr>
+            <tr>
+                <td>Строка 2 Столбец 1</td>
+                <td>Строка 2 Столбец 2</td>
+                <td>Строка 2 Столбец 3</td>
+                <td>Строка 2 Столбец 4</td>
+            </tr>
+            <tr>
+                <td>Строка 3 Столбец 1</td>
+                <td>Строка 3 Столбец 2</td>
+                <td>Строка 3 Столбец 3</td>
+                <td>Строка 3 Столбец 4</td>
+            </tr>
+            <tr>
+                <td>Строка 4 Столбец 1</td>
+                <td>Строка 4 Столбец 2</td>
+                <td>Строка 4 Столбец 3</td>
+                <td>Строка 4 Столбец 4</td>
+            </tr>
+            <tr>
+                <td>Строка 5 Столбец 1</td>
+                <td>Строка 5 Столбец 2</td>
+                <td>Строка 5 Столбец 3</td>
+                <td>Строка 5 Столбец 4</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Блок для вывода контента из базы данных -->
+    <div class="content-from-db">
+        <h4>Информация из базы данных:</h4>
+        <p>{{ content }}</p>
+    </div>
+	
+	
+	
+	
+	
+	
+	
+<div class="archive">
+{% if posts %}
+{% for post in posts %}
+<div class="one-post">
+<h2 class="post-title">{{ post.title }}</h2>
+<div class="article-info">
+<div class="article-author">{{ post.author.username }}</div>
+<div class="article-created-date">{{ post.created_date }}</div>
+</div>
+<p class="article-text">{{ post.get_excerpt }}</p>
+</div>
+{% endfor %}
+{% else %}
+<p>Пока нет статей. Добавьте первую статью через админку!</p>
+{% endif %}
+</div>	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+</body>
+</html>

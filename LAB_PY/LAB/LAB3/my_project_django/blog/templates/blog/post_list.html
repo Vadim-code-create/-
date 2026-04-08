@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Мой блог</title>
+    <!-- Подключаем jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* ========== ПАРАЛЛАКС СЕКЦИИ ========== */
+        .parallax {
+            position: relative;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Верхний параллакс - Hero */
+        .parallax-hero {
+            background-image: linear-gradient(135deg, rgba(52,73,94,0.85), rgba(44,62,80,0.9)), linear-gradient(45deg, #2c3e50 25%, #3498db 25%, #3498db 50%, #2c3e50 50%, #2c3e50 75%, #3498db 75%);
+            background-size: cover, 40px 40px;
+            height: 60vh;
+            margin-bottom: 30px;
+        }
+
+        /* Средний параллакс */
+        .parallax-middle {
+            background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 30vh;
+            margin: 40px 0;
+        }
+
+        /* Нижний параллакс */
+        .parallax-bottom {
+            background-image: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            height: 30vh;
+            margin: 40px 0 0;
+        }
+
+        .parallax-content {
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .parallax-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .parallax-content h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .parallax-content p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1.main-title {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .user-panel {
+            text-align: right;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .user-panel span {
+            color: #2c3e50;
+            margin-right: 15px;
+        }
+
+        .user-panel a {
+            color: #3498db;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .user-panel a:hover {
+            text-decoration: underline;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-left: 15px;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            color: #c0392b;
+        }
+
+        /* Стили для постов с анимацией */
+        .post {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .post.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .post h2 {
+            margin-top: 0;
+        }
+
+        .post h2 a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .post h2 a:hover {
+            text-decoration: underline;
+        }
+
+        .date {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+            transform: translateX(5px);
+        }
+
+        .admin-link {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .admin-link a {
+            color: #7f8c8d;
+            text-decoration: none;
+        }
+
+        .no-posts {
+            text-align: center;
+            padding: 50px;
+            background-color: white;
+            border-radius: 8px;
+            color: #7f8c8d;
+        }
+
+        /* Кнопка "Наверх" */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            font-size: 24px;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            background: #2980b9;
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 0;
+        }
+
+        @media (max-width: 768px) {
+            .parallax-hero {
+                height: 40vh;
+            }
+            .parallax-middle, .parallax-bottom {
+                height: 20vh;
+            }
+            .parallax-content h1 {
+                font-size: 2em;
+            }
+            .parallax-content h2 {
+                font-size: 1.3em;
+            }
+            .post {
+                padding: 15px;
+            }
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ПАРАЛЛАКС СЕКЦИЯ 1 - ВЕРХНЯЯ (Hero) -->
+    <div class="parallax parallax-hero" id="parallaxHero">
+        <div class="parallax-content">
+            <h1>📝 Мой блог</h1>
+            <p>Истории, мысли и идеи</p>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="main-content">
+        <div class="user-panel">
+            {% if user.is_authenticated %}
+                <span>👋 Привет, {{ user.username }}!</span>
+                <a href="{% url 'post_create' %}" style="background:#27ae60;color:white;padding:6px 14px;border-radius:5px;text-decoration:none;margin-left:10px;">✍️ Новый пост</a>
+                <a href="{% url 'profile' %}" style="margin-left:10px;">👤 Профиль</a>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">🚪 Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">🔐 Войти</a>
+                <a href="{% url 'register' %}">📝 Регистрация</a>
+            {% endif %}
+        </div>
+
+        <h1 class="main-title">📖 Последние публикации</h1>
+        
+        {% if posts %}
+            {% for post in posts %}
+                <div class="post" data-post-id="{{ post.id }}">
+                    <h2><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h2>
+                    <div class="date">📅 {{ post.created_at|date:"d.m.Y H:i" }}</div>
+                    <p>{{ post.content|truncatewords:30|linebreaks }}</p>
+                    <a href="{% url 'post_detail' post.slug %}" class="read-more">📖 Читать далее →</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-posts">
+                <p>📭 Пока нет постов.</p>
+                <p>Зайдите в <a href="/admin/">админку</a> и создайте первый пост!</p>
+            </div>
+        {% endif %}
+        
+        <div class="admin-link">
+            <a href="/admin/">⚙️ Админка</a>
+        </div>
+    </div>
+
+    <!-- ПАРАЛЛАКС СЕКЦИЯ 2 - СРЕДНЯЯ -->
+    <div class="parallax parallax-middle" id="parallaxMiddle">
+        <div class="parallax-content">
+            <h2>💻 Технологии</h2>
+            <p>Django • Python • HTML • CSS • JavaScript • jQuery</p>
+        </div>
+    </div>
+
+    <!-- ПАРАЛЛАКС СЕКЦИЯ 3 - НИЖНЯЯ -->
+    <div class="parallax parallax-bottom" id="parallaxBottom">
+        <div class="parallax-content">
+            <h2>🚀 Постоянное развитие</h2>
+            <p>Улучшение и новые возможности каждый день</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Мой блог | Создано с ❤️ на Django</p>
+    </footer>
+
+    <!-- КНОПКА "НАВЕРХ" -->
+    <div class="scroll-top" id="scrollTop">
+        ↑
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // ========== АНИМАЦИЯ ПОЯВЛЕНИЯ ПОСТОВ ==========
+            function checkPostVisibility() {
+                $('.post').each(function() {
+                    const $post = $(this);
+                    const postTop = $post.offset().top;
+                    const windowBottom = $(window).scrollTop() + $(window).height();
+                    
+                    if (windowBottom > postTop + 100) {
+                        $post.addClass('visible');
+                    }
+                });
+            }
+
+            checkPostVisibility();
+            $(window).on('scroll', function() {
+                checkPostVisibility();
+                
+                // Показываем/скрываем кнопку "Наверх"
+                if ($(window).scrollTop() > 300) {
+                    $('#scrollTop').addClass('show');
+                } else {
+                    $('#scrollTop').removeClass('show');
+                }
+            });
+
+            // ========== ЭФФЕКТ ПАРАЛЛАКСА ПРИ ПРОКРУТКЕ ==========
+            $(window).on('scroll', function() {
+                const scrolled = $(window).scrollTop();
+                
+                // Верхний параллакс - движение 30% скорости
+                $('#parallaxHero').css('background-position', `center ${scrolled * 0.3}px`);
+                // Средний параллакс - движение 20% скорости
+                $('#parallaxMiddle').css('background-position', `center ${scrolled * 0.2}px`);
+                // Нижний параллакс - движение 15% скорости
+                $('#parallaxBottom').css('background-position', `center ${scrolled * 0.15}px`);
+            });
+
+            // ========== ЭФФЕКТ ДВИЖЕНИЯ МЫШИ ДЛЯ ВЕРХНЕГО ПАРАЛЛАКСА ==========
+            $('#parallaxHero').mousemove(function(e) {
+                const moveX = (e.pageX - $(this).offset().left) / 50;
+                const moveY = (e.pageY - $(this).offset().top) / 50;
+                $(this).css('background-position', `${50 + moveX}% ${50 + moveY}%`);
+            });
+
+            // ========== КНОПКА "НАВЕРХ" ==========
+            $('#scrollTop').on('click', function() {
+                $('html, body').animate({
+                    scrollTop: 0
+                }, 500);
+                
+                // Анимация кнопки
+                $(this).css('transform', 'scale(0.9)');
+                setTimeout(() => {
+                    $('#scrollTop').css('transform', 'scale(1)');
+                }, 200);
+            });
+
+            // ========== ЭФФЕКТ ПРИ НАВЕДЕНИИ НА ПОСТЫ ==========
+            $('.post').hover(
+                function() {
+                    $(this).find('.read-more').css('transform', 'translateX(5px)');
+                },
+                function() {
+                    $(this).find('.read-more').css('transform', 'translateX(0)');
+                }
+            );
+
+            // ========== АНИМАЦИЯ ЗАГОЛОВКОВ В ПАРАЛЛАКСЕ ==========
+            $('.parallax-content').hover(
+                function() {
+                    $(this).find('h1, h2').css({
+                        'transform': 'scale(1.05)',
+                        'transition': 'transform 0.3s ease'
+                    });
+                },
+                function() {
+                    $(this).find('h1, h2').css('transform', 'scale(1)');
+                }
+            );
+
+            // ========== ПОДСЧЁТ ВРЕМЕНИ ЧТЕНИЯ ==========
+            $('.post').each(function() {
+                const text = $(this).find('p').first().text();
+                const wordCount = text.split(/\s+/).length;
+                const readTime = Math.ceil(wordCount / 200);
+                if (readTime > 0 && !isNaN(readTime)) {
+                    $(this).find('.date').append(` • ⏱️ ${readTime} мин чтения`);
+                }
+            });
+
+            // ========== КОНСОЛЬНЫЕ СООБЩЕНИЯ ==========
+            console.log('✅ jQuery подключен и работает!');
+            console.log('🎨 Эффект параллакса активирован');
+            console.log('📊 Количество постов: ' + $('.post').length);
+        });
+    </script>
+</body>
+</html>
